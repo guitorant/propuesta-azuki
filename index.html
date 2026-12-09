@@ -243,10 +243,12 @@ ul{padding:0;list-style:none}
    ========================================================= */
 /* 1100 a 1239 px: un poco más compacto para que todo quepa en una línea */
 @media (max-width:1239px){
-  :root{--pad:16px;--fs-row:.8125rem}
+  :root{--pad:14px;--fs-row:.8125rem}
   .seg-radio{font-size:.75rem}
   .cols{column-gap:16px}
+  .row{column-gap:8px}
   .row-label{gap:6px}
+  .ctr{grid-template-columns:32px 24px 32px;padding:2px}
 }
 /* 760 a 1099 px: izquierda y medio apiladas, tarjeta fija a la derecha */
 @media (max-width:1099px){
@@ -426,11 +428,11 @@ const OBJECTIVES = {
     metrics: ["Reproducciones", "Compartidos", "Seguidores nuevos"],
     caveat: "Trae muchas vistas, pero no todas se vuelven clientes, y los resultados cambian de un video a otro.",
     types: [
-      { key: "humor",      name: "Humor y sketches",       tip: "Situaciones graciosas de restaurante que cualquiera reconoce: el cliente indeciso, el mesero, la cocina en hora pico." },
-      { key: "tendencias", name: "Tendencias del momento", tip: "Audios y formatos que están de moda, adaptados a tu negocio. Hay que moverse rápido porque duran poco." },
-      { key: "retos",      name: "Retos y reacciones",     tip: "Gente probando algo por primera vez, retos de picante o de tamaño. Las reacciones reales se comparten mucho." },
-      { key: "calle",      name: "Preguntas en la calle",  tip: "Preguntas rápidas a personas en la calle sobre comida o sobre tu barrio. Es un formato que se ve hasta el final." },
-      { key: "datos",      name: "Datos curiosos",         tip: "«¿Sabías que…?» sobre un plato, un ingrediente o tu tipo de cocina. Datos cortos que dan ganas de mandarle a un amigo." }
+      { key: "humor", name: "Sketches que hacen reír", tip: "Pequeñas escenas de humor grabadas en tu local: el cliente que no se decide, el mesero, la cocina en hora pico. Situaciones que todos reconocen y quieren compartir." },
+      { key: "tendencias", name: "Tendencias en tu cocina", tip: "Los audios y formatos que están de moda en redes, llevados a tus platos y a tu equipo. Se graban rápido, mientras la tendencia está viva." },
+      { key: "retos", name: "Retos que enganchan", tip: "Gente probando tu comida por primera vez y retos de picante o de tamaño. Reacciones reales que se ven hasta el final y se comparten." },
+      { key: "calle", name: "Entrevistas callejeras", tip: "Salimos con micrófono a hacerle preguntas rápidas a la gente sobre comida o sobre tu barrio, y tu negocio queda en el centro de la conversación." },
+      { key: "datos", name: "Datos que sorprenden", tip: "«¿Sabías que…?» sobre un plato, un ingrediente o tu tipo de cocina. Datos cortos que dan ganas de mandarle a un amigo." }
     ]
   },
   confianza: {
@@ -441,11 +443,11 @@ const OBJECTIVES = {
     metrics: ["Comentarios", "Mensajes", "Menciones y etiquetas"],
     caveat: "Crece más despacio que lo viral, pero construye clientes que vuelven y recomiendan.",
     types: [
-      { key: "cara",     name: "La cara del negocio",  tip: "El dueño o el chef hablándole a la cámara: quién es, qué cocina y por qué. La gente le compra a personas." },
-      { key: "resenas",  name: "Reseñas de clientes",  tip: "Clientes reales contando su experiencia. Pesa más que cualquier cosa que el negocio diga de sí mismo." },
-      { key: "detras",   name: "Detrás de cámaras",    tip: "La cocina, la preparación, el equipo y el orden. Mostrar cómo se hace da tranquilidad." },
-      { key: "historia", name: "Historia y origen",    tip: "Cómo empezó el negocio y de dónde vienen las recetas o los ingredientes. Le da al negocio algo que contar." },
-      { key: "faq",      name: "Preguntas frecuentes", tip: "Respuestas a lo que más preguntan los clientes: horarios, ingredientes, porciones, picante. Quita dudas antes de que pregunten." }
+      { key: "cara", name: "El dueño da la cara", tip: "Tú o tu chef hablándole a la cámara: quiénes son, qué cocinan y por qué. La gente le compra a personas, no a logos." },
+      { key: "resenas", name: "Clientes que recomiendan", tip: "Clientes reales contando qué pidieron y por qué volverían. Lo que dice un cliente pesa más que cualquier cosa que diga el negocio." },
+      { key: "detras", name: "Así se cocina aquí", tip: "Tu cocina por dentro: la preparación, los ingredientes, el equipo y el orden. Ver cómo se hace da tranquilidad para pedir." },
+      { key: "historia", name: "Cómo nació tu negocio", tip: "El origen del negocio y de tus recetas: quién empezó y de dónde vienen los sabores. Le da a tu marca una historia que contar." },
+      { key: "faq", name: "Dudas resueltas en video", tip: "Respondemos en video lo que más preguntan tus clientes: horarios, ingredientes, porciones, picante. Quita dudas antes de que pregunten." }
     ]
   },
   ventas: {
@@ -456,11 +458,11 @@ const OBJECTIVES = {
     metrics: ["Pedidos y reservas", "Mensajes por WhatsApp", "Clics al menú"],
     caveat: "Sola no atrae mucha gente nueva; funciona mejor con quien ya te conoce.",
     types: [
-      { key: "antojo",       name: "Antojo",               tip: "El plato es el protagonista: primeros planos, texturas y preparación que dan hambre." },
-      { key: "planes",       name: "Planes y experiencia", tip: "El ambiente y la ocasión: citas, cumpleaños, salidas con amigos. Vende el plan completo, no solo el plato." },
-      { key: "promos",       name: "Promociones y combos", tip: "Ofertas y combos con su precio y cómo pedirlos. Dan una razón para comprar hoy." },
-      { key: "lanzamientos", name: "Lanzamientos",         tip: "Platos nuevos o de temporada. La novedad hace volver a quien ya te conoce." },
-      { key: "fechas",       name: "Fechas especiales",    tip: "Día de la Madre, Amor y Amistad, quincena, Navidad: contenido para los días en que más se sale a comer." }
+      { key: "antojo", name: "Platos que dan hambre", tip: "Tus platos como protagonistas: primeros planos, texturas, la salsa que cae, el vapor que sube. El video que hace que la gente quiera pedir ya." },
+      { key: "planes", name: "Planes para celebrar", tip: "Tu local como el lugar ideal para citas, cumpleaños y salidas con amigos. Vende la experiencia completa, no solo el plato." },
+      { key: "promos", name: "Combos irresistibles", tip: "Tus ofertas y combos con el precio claro y cómo pedirlos. Le dan a la gente una razón para comprar hoy y no mañana." },
+      { key: "lanzamientos", name: "Estrenos del menú", tip: "La presentación de tus platos nuevos o de temporada. La novedad hace volver a quien ya te conoce." },
+      { key: "fechas", name: "Fechas que llenan mesas", tip: "Día de la Madre, Amor y Amistad, quincena, Navidad: contenido listo para los días en que más se sale a comer." }
     ]
   }
 };
